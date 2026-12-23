@@ -90,10 +90,10 @@ def body(items, top):
             if sub:
                 parts.append(f'<h3 id="{anchor(sub)}">{html.escape(sub)}</h3>')
             parts.append('<div class="grid">')
-            for k, it in enumerate(entries):
+            for it in entries:
                 text = " ".join([plain(it["name"]), plain(it["description"]), it["url"], sub or "", name]).lower()
                 parts.append(
-                    f'<a class="card" style="animation-delay:{min(k, 24) * 18}ms" href="{html.escape(it["url"])}" '
+                    f'<a class="card" href="{html.escape(it["url"])}" '
                     f'data-s="{html.escape(name)}" data-t="{html.escape(text)}">'
                     f'<h4 class="n">{rich(it["name"])}</h4>'
                     f'<p class="h">{html.escape(where(it["url"]))}</p>'
@@ -172,6 +172,7 @@ def main():
     shutil.copytree(ROOT / "media", OUT / "media")
     shutil.copy(ROOT / "site" / "style.css", OUT / "style.css")
     shutil.copy(ROOT / "site" / "app.js", OUT / "app.js")
+    shutil.copy(ROOT / "site" / "game.js", OUT / "game.js")
     shutil.copy(ROOT / "README.md", OUT / "README.md")
     (OUT / "index.html").write_text(page)
     (OUT / "llms.txt").write_text(llms(items, top, checked))
