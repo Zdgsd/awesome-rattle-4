@@ -163,7 +163,7 @@ def main():
                 .replace("{{REPO}}", REPO)
                 .replace("{{CHECKED}}", html.escape(checked))
                 .replace("{{COUNT}}", str(len(items)))
-                .replace("{{STATS}}", "".join(f'<div class="stat"><b data-n="{n}">{n}</b><span>{l}</span></div>' for n, l in stats))
+                .replace("{{STATS}}", "".join(f'<div class="stat"><b>{n}</b><span>{l}</span></div>' for n, l in stats))
                 .replace("{{JSONLD}}", jsonld(items, modified))
                 .replace("{{BODY}}", body(items, top)))
     if OUT.exists():
